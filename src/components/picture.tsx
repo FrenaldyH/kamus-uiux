@@ -6,6 +6,7 @@
  *
  *   picture(...shapes)                        wraps the shapes in one <svg>
  *   box(x, y, w, h, color?, radius?)          rectangle
+ *   dot(x, y, r, color?)                     circle; x and y are its center
  *   label(x, y, text, color?, anchor?, style?) text; anchor 'middle' centers it on x
  *   line(d, color?)                           SVG path, e.g. 'M0 0h40' = start at 0,0 and go right 40
  *   lines(x, y, width, count?, color?)        fake paragraph; the last line is shorter
@@ -23,6 +24,10 @@ export const picture = (...shapes: ReactNode[]) =>
 
 export const box = (x: number, y: number, w: number, h: number, color: Fill = 'soft', radius = 4) => (
   <rect x={x} y={y} width={w} height={h} rx={radius} className={color} />
+)
+
+export const dot = (x: number, y: number, r: number, color: Fill = 'mint') => (
+  <circle cx={x} cy={y} r={r} className={color} />
 )
 
 export const label = (
