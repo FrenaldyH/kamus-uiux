@@ -1,6 +1,6 @@
 # Kamus UI/UX bergambar
 
-Kamus 57 istilah UI/UX untuk pemula, dalam bahasa Indonesia. Setiap istilah punya gambar atau contoh yang bisa dicoba, arti singkat, dan contoh kalimat permintaan.
+Kamus 301 istilah UI/UX dalam 20 kelompok, untuk pemula dan calon desainer, dalam bahasa Indonesia. Setiap istilah punya gambar atau contoh yang bisa dicoba, arti singkat, dan contoh kalimat permintaan. Sebanyak 244 istilah juga punya lipatan "Pelajari lebih dalam": kenapa, kapan dipakai, apa yang dihindari, dan tautan sumbernya.
 
 Dibuat dengan React, TypeScript, dan Vite. Tidak ada backend: hasil build hanya file statis.
 
@@ -21,14 +21,14 @@ Butuh Node.js dan pnpm.
 ```text
 src/
   App.tsx              urutan halaman dan pencarian
-  types.ts             bentuk data (Term, Group, Phrase, Part)
+  types.ts             bentuk data (Term, Detail, Group, Phrase, Part)
   index.css            warna dan semua gaya
   data/
     groups/            istilah, satu file per kelompok
     phrases.ts         bahasa sehari-hari ke istilah desain
     parts.ts           bagian halaman contoh di atas
   components/
-    picture.tsx        fungsi gambar SVG: box, label, line, lines
+    picture.tsx        fungsi gambar SVG: box, dot, label, line, lines
     demos/             contoh yang bisa dicoba
 .github/workflows/deploy.yml   terbit otomatis ke GitHub Pages
 ```
@@ -39,12 +39,20 @@ Buka file kelompoknya di `src/data/groups/`, lalu tambahkan satu entri:
 
 ```tsx
 {
-  name: 'Divider',
-  meaning: 'Garis tipis yang memisahkan dua bagian.',
-  example: 'Tambah divider di antara section.',
-  picture: picture(lines(40, 40, 180), line('M20 86h220'), lines(40, 102, 180)),
+  name: 'Nama istilah',
+  meaning: 'Arti dalam satu kalimat.',
+  example: 'Contoh kalimat permintaan.',
+  picture: picture(box(40, 40, 180, 80, 'mint'), label(130, 84, 'teks', 'onMint')),
+  detail: {
+    why: 'Kenapa istilah ini penting.',
+    when: 'Kapan dipakai.',
+    avoid: 'Kesalahan yang umum.',
+    source: 'https://alamat-halaman-rujukan',
+  },
 },
 ```
+
+`detail` boleh dikosongkan. Kalau diisi, `source` harus halaman yang benar-benar membahas istilah itu.
 
 Kanvas gambar berukuran 260 x 160, dengan titik (0, 0) di kiri atas.
 
