@@ -5,7 +5,7 @@
  * Picture helpers are documented in src/components/picture.tsx.
  */
 import { FeedbackDemo } from '../../components/demos/stateDemos'
-import { box, label, line, lines, picture } from '../../components/picture'
+import { box, dot, label, line, lines, picture } from '../../components/picture'
 import type { Group } from '../../types'
 
 export const ux: Group = {
@@ -135,6 +135,262 @@ export const ux: Group = {
         box(180, 96, 56, 32, 'paper'),
         box(180, 96, 56, 32, 'outline'),
       ),
+    },
+    {
+      name: 'Signifier',
+      meaning: 'Tanda yang memberi tahu di mana dan bagaimana bertindak.',
+      example: 'Tambah signifier panah supaya jelas bisa digeser.',
+      picture: picture(
+        box(28, 26, 84, 108, 'soft', 6),
+        box(40, 64, 60, 22, 'ink', 4),
+        label(70, 79, 'DORONG', 'onInk'),
+        box(148, 26, 84, 108, 'soft', 6),
+        box(214, 60, 8, 40, 'ink'),
+        label(188, 84, 'tarik?', 'muted'),
+      ),
+      detail: {
+        why: 'Affordance adalah apa yang bisa dilakukan, signifier adalah tanda yang memperlihatkannya. Tanpa tanda, kemampuan itu tidak ditemukan.',
+        when: 'Untuk gestur, area yang bisa digeser, dan benda yang bisa diklik.',
+        avoid: 'Tanda yang keliru, misalnya garis bawah pada teks yang bukan tautan.',
+        source: 'https://ixdf.org/literature/topics/signifiers',
+      },
+    },
+    {
+      name: 'Discoverability',
+      meaning: 'Seberapa mudah orang menemukan fitur yang belum mereka ketahui.',
+      example: 'Discoverability fitur ekspor rendah, tampilkan tombolnya.',
+      picture: picture(
+        box(34, 24, 192, 112, 'paper', 8),
+        lines(48, 40, 84, 5),
+        dot(196, 48, 13),
+        label(196, 53, '+', 'onMint', 'middle', { fontSize: '16px' }),
+        label(176, 90, '“Oh, ada ini!”'),
+      ),
+      detail: {
+        why: 'Fitur yang tidak pernah ditemukan sama saja dengan tidak ada.',
+        when: 'Saat fitur bagus jarang dipakai. Periksa dulu apakah orang tahu fitur itu ada.',
+        avoid: 'Menampilkan semuanya sekaligus. Munculkan di saat yang relevan.',
+        source: 'https://ixdf.org/literature/topics/discoverability',
+      },
+    },
+    {
+      name: 'Findability',
+      meaning: 'Seberapa mudah orang menemukan sesuatu yang sudah mereka cari.',
+      example: 'Perbaiki findability halaman pengembalian barang.',
+      picture: picture(
+        box(34, 28, 192, 32, 'outline', 16),
+        label(54, 48, 'retur barang', '', 'start'),
+        <circle cx="204" cy="42" r="6" className="outline" />,
+        line('M208 47l6 6'),
+        box(34, 72, 192, 26, 'mint', 6),
+        label(130, 89, 'Cara mengembalikan barang', 'onMint'),
+        lines(44, 110, 172, 2),
+      ),
+      detail: {
+        why: 'Orangnya sudah punya tujuan. Yang diuji adalah susunan, nama menu, dan pencarianmu.',
+        when: 'Saat banyak pertanyaan ke CS yang jawabannya sebenarnya sudah ada di situs.',
+        avoid: 'Menyamakannya dengan discoverability, yang menyangkut hal yang belum diketahui.',
+        source: 'https://ixdf.org/literature/topics/findability',
+      },
+    },
+    {
+      name: 'Cognitive friction',
+      meaning: 'Rasa tersendat saat hasil sebuah tindakan tidak sesuai dugaan.',
+      example: 'Ikon ini menimbulkan cognitive friction, ganti saja.',
+      picture: picture(
+        box(24, 54, 82, 48, 'mint', 8),
+        label(65, 82, 'Simpan', 'onMint'),
+        line('M112 78h26m-8 -7l8 7l-8 7'),
+        box(146, 54, 92, 48, 'ink', 8),
+        label(192, 82, 'Terhapus?!', 'onInk'),
+      ),
+      detail: {
+        why: 'Tampilannya terlihat mudah ditebak, tetapi yang terjadi berbeda. Pengguna jadi ragu di setiap langkah berikutnya.',
+        when: 'Cari saat pengujian: lihat momen peserta berhenti, mundur, atau berkata “lho?”.',
+        avoid: 'Memakai ikon atau pola umum untuk arti yang tidak umum.',
+        source: 'https://ixdf.org/literature/topics/cognitive-friction',
+      },
+    },
+    {
+      name: 'Microcopy',
+      meaning: 'Tulisan kecil di antarmuka: label, petunjuk, dan pesan.',
+      example: 'Perbaiki microcopy di bawah tombol daftar.',
+      picture: picture(
+        box(60, 46, 140, 40, 'mint', 8),
+        label(130, 71, 'Coba gratis', 'onMint', 'middle', { fontSize: '14px' }),
+        label(130, 108, 'Tanpa kartu kredit. Bisa batal kapan saja.', 'muted', 'middle', { fontSize: '10px' }),
+      ),
+      detail: {
+        why: 'Beberapa kata di saat yang tepat bisa memberi informasi, menghapus keraguan, dan menuntun tindakan.',
+        when: 'Di dekat titik yang membuat orang ragu: harga, data pribadi, dan izin.',
+        avoid: 'Menulisnya paling akhir. Kalau butuh penjelasan panjang, mungkin desainnya yang perlu diperbaiki.',
+        source: 'https://www.nngroup.com/articles/3-is-of-microcopy/',
+      },
+    },
+    {
+      name: 'Onboarding',
+      meaning: 'Proses mengenalkan pengguna pada produk yang baru baginya.',
+      example: 'Pangkas onboarding jadi dua layar.',
+      picture: picture(
+        box(80, 8, 100, 144, 'paper', 12),
+        dot(130, 52, 22),
+        lines(98, 86, 64, 2),
+        ...[0, 1, 2].map((i) => dot(118 + i * 12, 116, 3, i === 0 ? 'ink' : 'soft')),
+        box(96, 126, 68, 18, 'ink', 6),
+        label(130, 139, 'Lanjut', 'onInk'),
+      ),
+      detail: {
+        why: 'Pengenalan yang baik mempercepat orang merasakan manfaat. Namun, setiap layar tambahan juga menunda mereka.',
+        when: 'Kalau produk perlu data awal atau cara kerjanya memang tidak umum.',
+        avoid: 'Memakainya untuk menutupi tampilan yang membingungkan. Kalau bisa dilewati, lewati saja.',
+        source: 'https://www.nngroup.com/articles/mobile-app-onboarding/',
+      },
+    },
+    {
+      name: 'Gamification',
+      meaning: 'Memakai unsur permainan, misalnya poin dan lencana, di luar permainan.',
+      example: 'Coba gamification ringan di aplikasi belajar.',
+      picture: picture(
+        dot(70, 66, 26),
+        label(70, 74, '★', 'onMint', 'middle', { fontSize: '22px' }),
+        box(116, 48, 116, 14, 'soft', 7),
+        box(116, 48, 82, 14, 'mint', 7),
+        label(174, 80, 'Level 4, 70 poin'),
+        label(130, 122, '7 hari berturut-turut'),
+      ),
+      detail: {
+        why: 'Tujuan yang jelas dan kemajuan yang terlihat memancing dorongan dari dalam diri.',
+        when: 'Untuk kegiatan yang butuh kebiasaan: belajar, olahraga, menabung.',
+        avoid: 'Menempelkan poin pada hal yang tidak bermakna. Setelah bosan, orang berhenti.',
+        source: 'https://ixdf.org/literature/topics/gamification',
+      },
+    },
+    {
+      name: 'Deceptive pattern',
+      meaning: 'Desain yang menjebak pengguna demi keuntungan perusahaan. Dulu disebut dark pattern.',
+      example: 'Hapus centang otomatis ini, itu deceptive pattern.',
+      picture: picture(
+        box(36, 18, 188, 124, 'paper', 8),
+        label(130, 44, 'Berhenti berlangganan?'),
+        box(56, 60, 148, 34, 'ink', 8),
+        label(130, 81, 'Tetap berlangganan', 'onInk'),
+        <text x="130" y="118" textAnchor="middle" opacity="0.4" style={{ fontSize: '9px' }}>
+          tidak, saya suka rugi
+        </text>,
+      ),
+      detail: {
+        why: 'Angkanya mungkin naik sesaat, tetapi kepercayaan hilang, dan di beberapa negara bisa berujung tuntutan hukum.',
+        when: 'Kenali supaya bisa menolaknya: tombol batal disembunyikan, biaya muncul di akhir, atau kata-kata yang mempermalukan.',
+        avoid: 'Semuanya. Tanyakan: apakah pengguna tetap memilih ini kalau paham sepenuhnya?',
+        source: 'https://www.nngroup.com/articles/deceptive-patterns/',
+      },
+    },
+    {
+      name: 'Design token',
+      meaning: 'Keputusan desain yang diberi nama, misalnya color-primary untuk warna utama.',
+      example: 'Ganti kode warna ini dengan design token.',
+      picture: picture(
+        box(20, 56, 104, 48, 'paper', 8),
+        dot(42, 80, 10),
+        label(60, 84, 'warna-utama', '', 'start', { fontSize: '9px' }),
+        line('M126 80h22M148 40v80M148 40h16M148 80h16M148 120h16'),
+        ...['Web', 'iOS', 'Android'].flatMap((name, i) => [
+          box(168, 24 + i * 40, 72, 30, 'mint', 6),
+          label(204, 43 + i * 40, name, 'onMint'),
+        ]),
+      ),
+      detail: {
+        why: 'Nilainya disimpan di satu tempat. Mengganti warna utama cukup sekali, dan semua platform ikut berubah.',
+        when: 'Saat desain dipakai di beberapa platform atau punya dark mode.',
+        avoid: 'Menamai berdasarkan rupanya, misalnya “hijau-muda”. Namanya jadi salah begitu warnanya berubah.',
+        source: 'https://spectrum.adobe.com/page/design-tokens/',
+      },
+    },
+    {
+      name: 'Variant',
+      meaning: 'Versi berbeda dari satu komponen, misalnya ukuran atau keadaannya.',
+      example: 'Tambah variant kecil untuk tombol.',
+      picture: picture(
+        box(20, 18, 220, 124, 'dashed', 8),
+        box(36, 32, 84, 40, 'ink', 8),
+        box(36, 90, 84, 40, 'outline', 8),
+        box(144, 38, 60, 28, 'ink', 6),
+        box(144, 96, 60, 28, 'outline', 6),
+        label(78, 56, 'Besar', 'onInk'),
+        label(78, 114, 'Besar'),
+        label(174, 56, 'Kecil', 'onInk'),
+        label(174, 114, 'Kecil'),
+      ),
+      detail: {
+        why: 'Semua versi terkumpul di satu tempat, jadi pustakanya ringkas dan tim mudah memilih.',
+        when: 'Untuk komponen dengan ukuran, gaya, atau keadaan yang berbeda.',
+        avoid: 'Membuat variant untuk setiap teks. Teks cukup diganti di salinannya.',
+        source: 'https://help.figma.com/hc/en-us/articles/360056440594-Create-and-use-variants',
+      },
+    },
+    {
+      name: 'MVP',
+      meaning: 'Minimum Viable Product: versi paling sederhana yang sudah berguna.',
+      example: 'Untuk MVP, cukup fitur pesan dan bayar.',
+      picture: picture(
+        label(18, 48, 'bukan', 'muted', 'start'),
+        dot(94, 44, 12, 'soft'),
+        box(146, 38, 60, 12),
+        label(18, 112, 'MVP', '', 'start'),
+        box(70, 98, 48, 8, 'mint'),
+        dot(78, 114, 7, 'ink'),
+        dot(110, 114, 7, 'ink'),
+        line('M132 106h18m-7 -6l7 6l-7 6'),
+        <circle cx="174" cy="112" r="12" className="outline" />,
+        <circle cx="216" cy="112" r="12" className="outline" />,
+        line('M174 112l14 -22h18l10 22M188 90l10 22h-24'),
+      ),
+      detail: {
+        why: 'Dugaan diuji dengan biaya kecil. Masukan dari pemakaian nyata lebih berharga daripada rencana panjang.',
+        when: 'Saat meluncurkan hal baru yang belum pasti dibutuhkan.',
+        avoid: 'Versi yang setengah jadi. Kecil boleh, tetapi masalah utamanya harus benar-benar terselesaikan.',
+        source: 'https://www.atlassian.com/agile/product-management/minimum-viable-product',
+      },
+    },
+    {
+      name: 'Iteration',
+      meaning: 'Mengulang langkah desain untuk memperbaiki hasilnya.',
+      example: 'Kita butuh satu iteration lagi setelah pengujian.',
+      picture: picture(
+        ...[0, 1, 2].flatMap((i) => [
+          box(20 + i * 82, 44, 56, 64, i === 2 ? 'mint' : i === 1 ? 'soft' : 'dashed', 4 + i * 5),
+          label(48 + i * 82, 80, `v${i + 1}`, i === 2 ? 'onMint' : ''),
+        ]),
+        line('M80 76h16m-7 -6l7 6l-7 6M162 76h16m-7 -6l7 6l-7 6'),
+        label(130, 134, 'uji, perbaiki, ulangi', 'muted'),
+      ),
+      detail: {
+        why: 'Jarang ada desain yang tepat di percobaan pertama. Setiap putaran membuang beberapa masalah.',
+        when: 'Setelah setiap pengujian. Beberapa putaran kecil lebih baik daripada satu putaran besar.',
+        avoid: 'Mengubah tanpa menguji. Itu hanya berganti dugaan.',
+        source: 'https://www.nngroup.com/articles/parallel-and-iterative-design/',
+      },
+    },
+    {
+      name: 'Handoff',
+      meaning: 'Penyerahan desain ke pengembang beserta penjelasannya.',
+      example: 'Siapkan handoff, sertakan keadaan error dan kosong.',
+      picture: picture(
+        box(20, 40, 84, 76, 'paper', 8),
+        box(30, 50, 64, 28, 'mint'),
+        lines(30, 88, 64, 2),
+        line('M112 78h34m-9 -8l9 8l-9 8'),
+        box(156, 40, 84, 76, 'ink', 8),
+        label(198, 84, '</>', 'onInk', 'middle', { fontSize: '20px' }),
+        label(62, 138, 'desainer', 'muted'),
+        label(198, 138, 'pengembang', 'muted'),
+      ),
+      detail: {
+        why: 'Gambar saja tidak menjelaskan perilaku. Pengembang perlu tahu ukuran, gerak, isi yang panjang, dan apa yang terjadi saat gagal.',
+        when: 'Saat desain siap dibangun. Libatkan pengembang jauh sebelumnya supaya tidak ada kejutan.',
+        avoid: 'Mengirim tautan lalu menghilang. Tetap dampingi sampai hasilnya jadi.',
+        source: 'https://ixdf.org/literature/topics/design-handoffs',
+      },
     },
   ],
 }

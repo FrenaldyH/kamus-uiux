@@ -151,5 +151,91 @@ export const layout: Group = {
         label(130, 138, 'terpotong'),
       ),
     },
+    {
+      name: 'Gutter',
+      meaning: 'Celah di antara kolom atau baris dalam grid.',
+      example: 'Samakan gutter jadi 24px.',
+      picture: picture(
+        ...[0, 1, 2, 3].map((i) => box(20 + i * 58, 26, 46, 96, 'mint')),
+        ...[0, 1, 2].map((i) => box(67 + i * 58, 26, 10, 96, 'dashed', 0)),
+        label(130, 146, 'garis putus-putus = gutter'),
+      ),
+      detail: {
+        why: 'Celah yang tetap membuat kolom terbaca terpisah tanpa perlu garis pembatas.',
+        when: 'Setiap kali memakai grid. Di CSS, gutter dibuat dengan gap.',
+        avoid: 'Gutter yang lebih lebar daripada jarak ke tepi halaman. Kolomnya terasa tercerai-berai.',
+        source: 'https://developer.mozilla.org/en-US/docs/Glossary/Gutters',
+      },
+    },
+    {
+      name: '8-point grid',
+      meaning: 'Semua ukuran dan jarak memakai kelipatan 8.',
+      example: 'Pakai 8-point grid: 8, 16, 24, 32.',
+      picture: picture(
+        ...[8, 16, 24, 32, 48].flatMap((size, i) => {
+          const x = [24, 56, 96, 144, 196][i]
+          return [box(x, 104 - size, size, size, 'mint', 2), label(x + size / 2, 124, String(size))]
+        }),
+      ),
+      detail: {
+        why: 'Pilihannya sedikit, jadi keputusan lebih cepat dan jaraknya seragam di seluruh tim.',
+        when: 'Untuk padding, margin, gap, dan tinggi komponen.',
+        avoid: 'Memaksakannya di ruang sempit. Kelipatan 4 boleh dipakai untuk ikon dan teks kecil.',
+        source: 'https://spec.fm/specifics/8-pt-grid',
+      },
+    },
+    {
+      name: 'Above the fold',
+      meaning: 'Bagian halaman yang terlihat sebelum digulir.',
+      example: 'Taruh CTA di above the fold.',
+      picture: picture(
+        box(70, 10, 120, 140, 'paper', 6),
+        box(70, 10, 120, 70, 'mint', 6),
+        label(130, 50, 'langsung terlihat', 'onMint'),
+        line('M40 80h180', 'dashed'),
+        label(130, 116, 'perlu digulir', 'muted'),
+      ),
+      detail: {
+        why: 'Orang mau menggulir kalau bagian atasnya menjanjikan. Bagian itu juga mendapat perhatian paling besar.',
+        when: 'Saat menentukan isi hero. Ingat, batasnya berbeda di setiap perangkat.',
+        avoid: 'Menjejalkan semuanya ke atas. Cukup beri alasan kuat untuk melanjutkan.',
+        source: 'https://www.nngroup.com/articles/page-fold-manifesto/',
+      },
+    },
+    {
+      name: 'Overflow',
+      meaning: 'Isi yang melebihi ukuran wadahnya.',
+      example: 'Teksnya overflow, tolong dibungkus ke baris baru.',
+      picture: picture(
+        box(40, 54, 110, 50, 'outline', 6),
+        label(54, 84, 'Teks yang terlalu panjang', '', 'start', { fontSize: '14px' }),
+        label(95, 126, 'wadah', 'muted'),
+      ),
+      detail: {
+        why: 'Isi asli sering lebih panjang daripada contoh. Kita harus menentukan apakah kelebihannya terlihat, disembunyikan, atau bisa digulir.',
+        when: 'Periksa dengan nama panjang, angka besar, dan layar sempit.',
+        avoid: 'Menyembunyikan kelebihan tanpa tanda. Pengguna tidak tahu ada isi yang hilang.',
+        source: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow',
+      },
+    },
+    {
+      name: 'Z-index',
+      meaning: 'Urutan tumpukan: angka lebih besar tampil di depan.',
+      example: 'Naikkan z-index dropdown, dia tertutup card.',
+      picture: picture(
+        box(40, 22, 90, 66, 'soft', 6),
+        box(84, 48, 90, 66, 'mint', 6),
+        box(128, 74, 90, 66, 'ink', 6),
+        label(58, 40, '1'),
+        label(102, 66, '2', 'onMint'),
+        label(146, 92, '3', 'onInk'),
+      ),
+      detail: {
+        why: 'Layar punya lebar, tinggi, dan juga kedalaman. Nilai ini menentukan siapa yang menutupi siapa.',
+        when: 'Untuk menu, modal, toast, dan header sticky yang saling bertumpuk.',
+        avoid: 'Angka asal besar seperti 9999. Sepakati urutannya: header, dropdown, modal, lalu toast.',
+        source: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/z-index',
+      },
+    },
   ],
 }
